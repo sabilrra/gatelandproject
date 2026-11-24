@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../data/dummy_data.dart';
-import '../services/api_service.dart';
+import '../features/auth/viewmodels/login_viewmodel.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -27,9 +26,11 @@ class _LoginScreenState extends State<LoginScreen> {
   final Color _errorDarkRed = const Color(0xFF93000A);
   final Color _errorBg = const Color(0xFFFFDAD6);
 
+  final LoginViewModel _viewModel = LoginViewModel();
   bool _hasLoginError = false;
-  bool _isLoading = false;
   String _errorMessage = 'Password yang kamu masukkan salah.';
+
+  bool get _isLoading => _viewModel.isLoading;
 
   Future<void> _login() async {
     final email = _emailController.text.trim();
@@ -44,53 +45,22 @@ class _LoginScreenState extends State<LoginScreen> {
     }
 
     setState(() {
-      _isLoading = true;
       _hasLoginError = false;
     });
 
-    try {
-      final res = await ApiService().login(email, password);
-      if (res['status'] == 'success') {
-        final userData = res['data']?['user'] as Map<String, dynamic>?;
-        if (userData != null) {
-          DummyDataStore().syncFromBackendUser(userData, password: password);
-        } else {
-          DummyDataStore().currentUser = UserData(
-            nama: 'Warga GateLand',
-            email: email,
-            noWhatsapp: '-',
-            alamat: 'Cluster GateLand',
-            password: password,
-          );
-        }
+    final success = await _viewModel.login(email, password);
+    if (!mounted) return;
 
-        setState(() {
-          _hasLoginError = false;
-          _isLoading = false;
-        });
-
-        if (mounted) {
-          Navigator.pushReplacementNamed(context, '/dashboard');
-        }
-        return;
-      } else {
-        setState(() {
-          _hasLoginError = true;
-          _errorMessage = res['message'] ?? 'Email atau password salah.';
-          _isLoading = false;
-        });
-        return;
-      }
-    } catch (e) {
-      final cleanMsg = e.toString().replaceAll('Exception: ', '');
+    if (success) {
+      setState(() {
+        _hasLoginError = false;
+      });
+      Navigator.pushReplacementNamed(context, '/dashboard');
+    } else {
       setState(() {
         _hasLoginError = true;
-        _errorMessage = cleanMsg.isNotEmpty ? cleanMsg : 'Email atau password salah.';
+        _errorMessage = _viewModel.errorMessage ?? 'Email atau password salah.';
       });
-    } finally {
-      if (mounted) {
-        setState(() => _isLoading = false);
-      }
     }
   }
 

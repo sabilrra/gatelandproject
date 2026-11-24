@@ -3,7 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../data/dummy_data.dart';
 import '../services/api_service.dart';
 
-// ── Model ────────────────────────────────────────────────────────────────────
+// Model data tagihan
 enum TagihanStatus { menunggu, lunas }
 enum TagihanTipe { wajib, iuranKhusus }
 

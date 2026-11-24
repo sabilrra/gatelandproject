@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../data/dummy_data.dart';
+import '../features/dashboard/viewmodels/dashboard_viewmodel.dart';
 import '../services/api_service.dart';
 import '../widgets/profile_avatar.dart';
 
@@ -16,6 +17,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   final Color _cardBorderColor = const Color(0xFFFFEBEB);
 
   int _currentIndex = 0;
+  final DashboardViewModel _viewModel = DashboardViewModel();
   Map<String, dynamic>? _activeBill;
   List<dynamic> _announcements = [];
   bool _isLoadingData = false;
@@ -33,16 +35,21 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Future<void> _loadDashboardData() async {
     setState(() => _isLoadingData = true);
     try {
-      final me = await ApiService().getMe();
-      if (me != null) {
-        DummyDataStore().syncFromBackendUser(me);
-      }
-      final bill = await ApiService().getMyBill();
-      final announcements = await ApiService().getAnnouncements();
+      await _viewModel.loadDashboardData();
       if (mounted) {
         setState(() {
-          _activeBill = bill;
-          _announcements = announcements;
+          _activeBill = _viewModel.activeBill;
+          _announcements = _viewModel.announcements.map((a) => {
+            'category': a.category,
+            'urgency': a.urgency,
+            'eventDate': a.eventDate,
+            'createdAt': a.createdAt?.toIso8601String(),
+            'title': a.title,
+            'content': a.content,
+            'location': a.location,
+            'eventTime': a.eventTime,
+            'authorName': a.authorName,
+          }).toList();
           _isLoadingData = false;
         });
       }
