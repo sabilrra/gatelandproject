@@ -81,7 +81,7 @@ class _LoginScreenState extends State<LoginScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Logo
+              // logo
               Center(
                 child: Column(
                   children: [
@@ -124,7 +124,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 32),
 
-              // Welcome Card
+              // welcome card
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
@@ -200,7 +200,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 24),
 
-              // Email Field
+              // email field
               Text(
                 'Email :',
                 style: GoogleFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w600, color: _textColor),
@@ -229,7 +229,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 18),
 
-              // Password Field Header (with Lupa Password right-aligned)
+              // password field header (with lupa password right-aligned)
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -301,7 +301,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ),
 
-              // Error Banner (shown when password is wrong)
+              // error banner (shown when password is wrong)
               if (_hasLoginError) ...[
                 const SizedBox(height: 12),
                 Container(
@@ -386,7 +386,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
               const SizedBox(height: 14),
 
-              // Remember Me Checkbox
+              // remember me checkbox
               if (!_hasLoginError)
                 Row(
                   children: [
@@ -417,7 +417,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               const SizedBox(height: 20),
 
-              // Login Button
+              // login button
               ElevatedButton(
                 onPressed: _isLoading ? null : _login,
                 style: ElevatedButton.styleFrom(
@@ -452,7 +452,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 24),
 
-              // OR Divider
+              // or divider
               Row(
                 children: [
                   const Expanded(child: Divider(color: Color(0xFFE1E1EF))),
@@ -468,7 +468,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 24),
 
-              // Register Link
+              // register link
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -501,7 +501,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 16),
 
-              // Help Link
+              // help link
               GestureDetector(
                 onTap: () {
                   showDialog(

@@ -92,7 +92,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     padding: const EdgeInsets.only(bottom: 8.0),
                     child: LinearProgressIndicator(color: _primaryColor, backgroundColor: _primaryColor.withValues(alpha: 0.1)),
                   ),
-                // 1. Top Navigation / App Bar
+                // 1. top navigation / app bar
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -146,7 +146,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
               const SizedBox(height: 24),
 
-              // 2. Header (Greeting)
+              // 2. header (greeting)
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -187,11 +187,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
               const SizedBox(height: 24),
 
-              // 3. Billing Card (Tagihan)
+              // 3. billing card (tagihan)
               _buildBillingCard(),
               const SizedBox(height: 32),
 
-              // 4. Pengumuman Terbaru
+              // 4. pengumuman terbaru
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -244,7 +244,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ],
               const SizedBox(height: 32),
 
-              // 5. Agenda Warga
+              // 5. agenda warga
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -266,7 +266,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
               const SizedBox(height: 16),
 
-              // Grid Agenda
+              // grid agenda
               GridView.count(
                 crossAxisCount: 2,
                 shrinkWrap: true,
@@ -307,7 +307,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
               const SizedBox(height: 32),
 
-              // 6. Kontak Darurat & Layanan
+              // 6. kontak darurat & layanan
               Row(
                 children: const [
                   Icon(Icons.emergency_outlined, size: 16, color: Color(0xFF09095E)),

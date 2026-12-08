@@ -62,7 +62,7 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
     final now = TimeOfDay.now();
     final timeStr = '${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}';
 
-    // Siapkan riwayat sebelum pesan baru ditambahkan
+    // siapkan riwayat sebelum pesan baru ditambahkan
     final historyPayload = _messages
         .map((m) => {
               'role': m['isUser'] == true ? 'user' : 'model',
@@ -228,7 +228,7 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
             ),
           ),
           
-          // Quick Suggestions
+          // quick suggestions
           Container(
             padding: const EdgeInsets.only(left: 16, top: 8, bottom: 8),
             decoration: BoxDecoration(
@@ -259,7 +259,7 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
             ),
           ),
           
-          // Input Area
+          // input area
           Container(
             color: Colors.white,
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 24), // Extra bottom padding for SafeArea
@@ -514,7 +514,7 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
     );
   }
 
-  // Simple parser to make **text** bold
+  // simple parser to make **text** bold
   List<TextSpan> _parseBoldText(String text) {
     final spans = <TextSpan>[];
     final parts = text.split('**');

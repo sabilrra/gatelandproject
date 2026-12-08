@@ -1,3 +1,4 @@
+// ngurus list notifikasi pengumuman sm pengingat tagihan buat warga
 import 'package:flutter/material.dart';
 import '../repositories/notification_repository.dart';
 
@@ -27,7 +28,7 @@ class NotificationViewModel extends ChangeNotifier {
       _announcements = results[0] as List<Map<String, dynamic>>;
       _bill = results[1] as Map<String, dynamic>?;
     } catch (_) {
-      // Graceful error handling
+      // graceful error handling
     } finally {
       _isLoading = false;
       notifyListeners();

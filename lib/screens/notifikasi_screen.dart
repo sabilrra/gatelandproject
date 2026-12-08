@@ -16,13 +16,13 @@ class _NotifikasiScreenState extends State<NotifikasiScreen> {
   static const Color _bgColor = Color(0xFFFBFBFF);
   static const Color _greyText = Color(0xFF6B7280);
   
-  // Chip Colors
+  // chip colors
   static const Color _chipActiveBg = _primary;
   static const Color _chipActiveText = Colors.white;
   static const Color _chipInactiveBg = Color(0xFFF0F4FF);
   static const Color _chipInactiveText = Color(0xFF64748B);
 
-  // Badge Colors
+  // badge colors
   static const Color _badgePinkBg = Color(0xFFFFF0F5);
   static const Color _badgePinkText = Color(0xFFE11D48);
   
@@ -287,7 +287,7 @@ class _NotifikasiScreenState extends State<NotifikasiScreen> {
       child: Column(
         children: [
           const SizedBox(height: 12),
-          // Illustration Bell with Check & Sparkles
+          // illustration bell with check & sparkles
           Stack(
             alignment: Alignment.center,
             children: [
@@ -346,7 +346,7 @@ class _NotifikasiScreenState extends State<NotifikasiScreen> {
             ),
           ),
           const SizedBox(height: 28),
-          // Primary Button
+          // primary button
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(
@@ -377,7 +377,7 @@ class _NotifikasiScreenState extends State<NotifikasiScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          // Secondary Buttons Row
+          // secondary buttons row
           Row(
             children: [
               Expanded(

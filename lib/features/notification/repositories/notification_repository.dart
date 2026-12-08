@@ -1,3 +1,4 @@
+// narik pengumuman & tagihan dr api buat ditampilin di menu notif
 import '../../../services/api_service.dart';
 
 class NotificationRepository {

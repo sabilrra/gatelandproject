@@ -246,7 +246,7 @@ class _KwitansiScreenState extends State<KwitansiScreen> {
       ),
       child: Column(
         children: [
-          // Decorative top border
+          // decorative top border
           ClipRRect(
             borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
             child: Row(
@@ -827,7 +827,7 @@ class _KwitansiScreenState extends State<KwitansiScreen> {
               ),
             ),
             const SizedBox(height: 4),
-            // Fake signature using CustomPainter
+            // fake signature using custompainter
             SizedBox(
               width: 60,
               height: 30,
@@ -977,19 +977,19 @@ class _SignaturePainter extends CustomPainter {
     final path = Path();
     path.moveTo(0, size.height * 0.7);
     
-    // First hump
+    // first hump
     path.quadraticBezierTo(
       size.width * 0.15, size.height * 0.2, 
       size.width * 0.35, size.height * 0.5
     );
     
-    // Trough
+    // trough
     path.quadraticBezierTo(
       size.width * 0.55, size.height * 0.9, 
       size.width * 0.7, size.height * 0.3
     );
     
-    // Last tail
+    // last tail
     path.quadraticBezierTo(
       size.width * 0.85, size.height * 0.8, 
       size.width, size.height * 0.4

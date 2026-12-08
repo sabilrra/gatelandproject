@@ -22,7 +22,7 @@ class _UbahKataSandiScreenState extends State<UbahKataSandiScreen> {
   bool _isLoading = false;
   String? _errorMessage;
 
-  // Args dari VerifikasiOtpScreen
+  // args dari verifikasiotpscreen
   late String _email;
   late String _otpCode;
 
@@ -172,7 +172,7 @@ class _UbahKataSandiScreenState extends State<UbahKataSandiScreen> {
         ),
       );
 
-      // Kembali ke halaman login setelah reset berhasil
+      // kembali ke halaman login setelah reset berhasil
       Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
     } catch (e) {
       final msg = e.toString().replaceFirst('Exception: ', '');
@@ -203,7 +203,7 @@ class _UbahKataSandiScreenState extends State<UbahKataSandiScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // 1. Top Bar (Back button only)
+              // 1. top bar (back button only)
               GestureDetector(
                 onTap: () => Navigator.pop(context),
                 child: Container(
@@ -222,7 +222,7 @@ class _UbahKataSandiScreenState extends State<UbahKataSandiScreen> {
               ),
               const SizedBox(height: 20),
 
-              // 2. Badge & Title
+              // 2. badge & title
               Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
@@ -268,7 +268,7 @@ class _UbahKataSandiScreenState extends State<UbahKataSandiScreen> {
               ),
               const SizedBox(height: 20),
 
-              // Error message global
+              // error message global
               if (_errorMessage != null) ...[
                 Container(
                   width: double.infinity,
@@ -296,7 +296,7 @@ class _UbahKataSandiScreenState extends State<UbahKataSandiScreen> {
                 const SizedBox(height: 16),
               ],
 
-              // Kata Sandi Baru
+              // kata sandi baru
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: const [
@@ -355,7 +355,7 @@ class _UbahKataSandiScreenState extends State<UbahKataSandiScreen> {
               ),
               const SizedBox(height: 10),
 
-              // Checklist Persyaratan Kata Sandi
+              // checklist persyaratan kata sandi
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(12),
@@ -381,7 +381,7 @@ class _UbahKataSandiScreenState extends State<UbahKataSandiScreen> {
               ),
               const SizedBox(height: 16),
 
-              // Konfirmasi Kata Sandi Baru
+              // konfirmasi kata sandi baru
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -457,7 +457,7 @@ class _UbahKataSandiScreenState extends State<UbahKataSandiScreen> {
               ),
               const SizedBox(height: 20),
 
-              // 5. Card: Keluar dari Perangkat Lain
+              // 5. card: keluar dari perangkat lain
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(14),
@@ -522,7 +522,7 @@ class _UbahKataSandiScreenState extends State<UbahKataSandiScreen> {
               ),
               const SizedBox(height: 24),
 
-              // 6. Action Button: Simpan Kata Sandi Baru
+              // 6. action button: simpan kata sandi baru
               SizedBox(
                 width: double.infinity,
                 height: 48,
@@ -566,7 +566,7 @@ class _UbahKataSandiScreenState extends State<UbahKataSandiScreen> {
               ),
               const SizedBox(height: 12),
 
-              // Batal Button
+              // batal button
               Center(
                 child: TextButton(
                   onPressed: () => Navigator.pop(context),

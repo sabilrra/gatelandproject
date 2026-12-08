@@ -1,3 +1,4 @@
+// nyiapin data tagihan, pengumuman, sm profil buat ditampilin di beranda
 import 'package:flutter/material.dart';
 import '../repositories/dashboard_repository.dart';
 import '../models/announcement_model.dart';
@@ -42,7 +43,7 @@ class DashboardViewModel extends ChangeNotifier {
         _dataStore.syncFromBackendUser(profileData);
       }
     } catch (_) {
-      // Keep existing data gracefully
+      // keep existing data gracefully
     } finally {
       _isLoading = false;
       notifyListeners();

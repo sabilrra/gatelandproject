@@ -1,3 +1,4 @@
+// jalur data login/register: nembak backend dulu, kalo mati baru pake data lokal
 import '../../../services/api_service.dart';
 import '../../../data/dummy_data.dart';
 import '../models/user_model.dart';

@@ -464,7 +464,7 @@ class _KonfirmasiPembayaranScreenState extends State<KonfirmasiPembayaranScreen>
             ],
           ),
           const SizedBox(height: 16),
-          // Upload Area
+          // upload area
           CustomPaint(
             painter: _DashedBorderPainter(
               color: const Color(0xFFFFC5CF),
@@ -530,7 +530,7 @@ class _KonfirmasiPembayaranScreenState extends State<KonfirmasiPembayaranScreen>
           ),
         ),
         const SizedBox(height: 16),
-          // Uploaded File Info
+          // uploaded file info
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             decoration: BoxDecoration(

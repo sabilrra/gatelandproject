@@ -84,7 +84,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // 1. Top Bar (Back button & Unit chip)
+              // 1. top bar (back button & unit chip)
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -130,7 +130,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
               const SizedBox(height: 18),
 
-              // 2. Profile Card with Soft Gradient
+              // 2. profile card with soft gradient
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(18),
@@ -154,7 +154,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Avatar with camera icon
+                        // avatar with camera icon
                         Stack(
                           clipBehavior: Clip.none,
                           children: [
@@ -199,7 +199,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         const SizedBox(width: 14),
 
-                        // Name & Status & Contact
+                        // name & status & contact
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -214,7 +214,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 ),
                               ),
                               const SizedBox(height: 4),
-                              // Active Badge
+                              // active badge
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
                                 decoration: BoxDecoration(
@@ -238,7 +238,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ),
                               const SizedBox(height: 10),
 
-                              // Phone
+                              // phone
                               Row(
                                 children: [
                                   Icon(Icons.phone_outlined, size: 14, color: _primaryColor),
@@ -255,7 +255,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ),
                               const SizedBox(height: 4),
 
-                              // Email
+                              // email
                               Row(
                                 children: [
                                   Icon(Icons.mail_outline, size: 14, color: _primaryColor),
@@ -280,7 +280,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     const SizedBox(height: 14),
 
-                    // Edit Profil Button
+                    // edit profil button
                     Align(
                       alignment: Alignment.centerRight,
                       child: InkWell(
@@ -326,7 +326,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
               const SizedBox(height: 24),
 
-              // 3. Section: Data Diri & Kependudukan
+              // 3. section: data diri & kependudukan
               _buildSectionHeader(
                 title: 'Data Diri & Kependudukan',
                 actionText: 'Dukcapil Terverifikasi',
@@ -406,7 +406,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
               const SizedBox(height: 24),
 
-              // 4. Section: Data Hunian & Aset
+              // 4. section: data hunian & aset
               _buildSectionHeader(
                 title: 'Data Hunian & Aset',
               ),
@@ -520,7 +520,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
               const SizedBox(height: 24),
 
-              // 5. Section: Pengaturan & Keamanan
+              // 5. section: pengaturan & keamanan
               _buildSectionHeader(
                 title: 'Pengaturan & Keamanan',
               ),
@@ -633,7 +633,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
               const SizedBox(height: 20),
 
-              // 6. Keluar dari Akun Button
+              // 6. keluar dari akun button
               InkWell(
                 onTap: _confirmLogout,
                 borderRadius: BorderRadius.circular(16),
@@ -664,7 +664,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
               const SizedBox(height: 24),
 
-              // 7. Copyright Footer
+              // 7. copyright footer
               const Center(
                 child: Text(
                   'Hak Cipta © 2026 Cluster GateLand. All rights reserved.',

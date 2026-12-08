@@ -1,3 +1,4 @@
+// jembatan http ke backend express, sekalian nyimpen token login di hp
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
@@ -24,9 +25,9 @@ class ApiService {
   factory ApiService() => _instance;
   ApiService._internal();
 
-  /// Menentukan Base URL secara otomatis:
-  /// - Android Emulator: 10.0.2.2:3000 (menunjuk ke localhost Mac/PC)
-  /// - iOS Simulator / Desktop / Web: localhost:3000
+  /// menentukan base url secara otomatis:
+  /// - android emulator: 10.0.2.2:3000 (menunjuk ke localhost mac/pc)
+  /// - ios simulator / desktop / web: localhost:3000
   static String get baseUrl {
     if (!kIsWeb && Platform.isAndroid) {
       return 'http://10.0.2.2:3000';
@@ -44,7 +45,7 @@ class ApiService {
   Map<String, dynamic>? get currentUser => _currentUser;
   bool get isLoggedIn => _token != null;
 
-  /// Inisialisasi token dari SharedPreferences saat aplikasi start
+  /// inisialisasi token dari sharedpreferences saat aplikasi start
   Future<void> init() async {
     final prefs = await SharedPreferences.getInstance();
     _token = prefs.getString(_keyToken);
@@ -98,10 +99,10 @@ class ApiService {
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // AUTHENTICATION
+  // authentication
   // ═══════════════════════════════════════════════════════════════════════════
 
-  /// POST /api/auth/login
+  /// post /api/auth/login
   Future<Map<String, dynamic>> login(String email, String password) async {
     final url = Uri.parse('$baseUrl/api/auth/login');
     final response = await http.post(
@@ -131,7 +132,7 @@ class ApiService {
     }
   }
 
-  /// POST /api/auth/register
+  /// post /api/auth/register
   Future<Map<String, dynamic>> register({
     required String name,
     required String email,
@@ -179,7 +180,7 @@ class ApiService {
     }
   }
 
-  /// PUT /api/auth/me — Update profil user yang sedang login
+  /// put /api/auth/me — update profil user yang sedang login
   Future<Map<String, dynamic>> updateProfile(Map<String, dynamic> payload) async {
     final url = Uri.parse('$baseUrl/api/auth/me');
     final response = await http.put(
@@ -202,7 +203,7 @@ class ApiService {
     }
   }
 
-  /// GET /api/auth/me
+  /// get /api/auth/me
   Future<Map<String, dynamic>?> getMe() async {
     if (_token == null) return null;
     final url = Uri.parse('$baseUrl/api/auth/me');
@@ -220,7 +221,7 @@ class ApiService {
     return null;
   }
 
-  /// Logout
+  /// logout
   Future<void> logout() async {
     _token = null;
     _currentUser = null;
@@ -230,10 +231,10 @@ class ApiService {
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // ANNOUNCEMENTS
+  // announcements
   // ═══════════════════════════════════════════════════════════════════════════
 
-  /// GET /api/announcements
+  /// get /api/announcements
   Future<List<Map<String, dynamic>>> getAnnouncements() async {
     final url = Uri.parse('$baseUrl/api/announcements');
     final response = await http.get(url, headers: _headers(withAuth: false));
@@ -247,10 +248,10 @@ class ApiService {
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // PAYMENTS & BILLS
+  // payments & bills
   // ═══════════════════════════════════════════════════════════════════════════
 
-  /// GET /api/payments/my-bill
+  /// get /api/payments/my-bill
   Future<Map<String, dynamic>?> getMyBill() async {
     final url = Uri.parse('$baseUrl/api/payments/my-bill');
     final response = await http.get(url, headers: _headers(withAuth: true));
@@ -262,7 +263,7 @@ class ApiService {
     return null;
   }
 
-  /// POST /api/payments/create-qris
+  /// post /api/payments/create-qris
   Future<Map<String, dynamic>> createQrisTransaction({
     int? billId,
     int? amount,
@@ -290,7 +291,7 @@ class ApiService {
     }
   }
 
-  /// POST /api/payments/simulate-pay
+  /// post /api/payments/simulate-pay
   Future<Map<String, dynamic>> simulatePayQris([String? transactionId]) async {
     final url = Uri.parse('$baseUrl/api/payments/simulate-pay');
     final response = await http.post(
@@ -309,7 +310,7 @@ class ApiService {
     }
   }
 
-  /// GET /api/payments/status/:id
+  /// get /api/payments/status/:id
   Future<Map<String, dynamic>> checkPaymentStatus(String transactionId) async {
     final url = Uri.parse('$baseUrl/api/payments/status/$transactionId');
     final response = await http.get(url, headers: _headers(withAuth: false));
@@ -322,7 +323,7 @@ class ApiService {
     }
   }
 
-  /// GET /api/payments/my-history
+  /// get /api/payments/my-history
   Future<List<Map<String, dynamic>>> getMyPaymentHistory() async {
     final url = Uri.parse('$baseUrl/api/payments/my-history');
     final response = await http.get(url, headers: _headers(withAuth: true));
@@ -335,7 +336,7 @@ class ApiService {
     return [];
   }
 
-  /// POST /api/payments/manual-transfer
+  /// post /api/payments/manual-transfer
   Future<Map<String, dynamic>> submitManualTransfer({
     int? billId,
     required int amount,
@@ -372,10 +373,10 @@ class ApiService {
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // OTP — LUPA KATA SANDI
+  // otp — lupa kata sandi
   // ═══════════════════════════════════════════════════════════════════════════
 
-  /// POST /api/otp/send — Kirim kode OTP via Email atau WhatsApp (Fonnte)
+  /// post /api/otp/send — kirim kode otp via email atau whatsapp (fonnte)
   Future<Map<String, dynamic>> sendOtp(
     String target, {
     String method = 'email',
@@ -398,11 +399,11 @@ class ApiService {
     }
   }
 
-  /// Alias untuk kirim OTP via Email
+  /// alias untuk kirim otp via email
   Future<Map<String, dynamic>> sendOtpEmail(String email) =>
       sendOtp(email, method: 'email');
 
-  /// POST /api/otp/verify — Verifikasi OTP dan reset kata sandi
+  /// post /api/otp/verify — verifikasi otp dan reset kata sandi
   Future<Map<String, dynamic>> verifyOtp({
     required String email,
     required String code,
@@ -428,10 +429,10 @@ class ApiService {
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // GITA AI ASSISTANT CHATBOT
+  // gita ai assistant chatbot
   // ═══════════════════════════════════════════════════════════════════════════
 
-  /// POST /api/gita/chat
+  /// post /api/gita/chat
   Future<String> chatWithGita(
     String message, {
     List<Map<String, String>> history = const [],

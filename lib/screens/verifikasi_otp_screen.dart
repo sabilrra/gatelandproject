@@ -13,7 +13,7 @@ class _VerifikasiOtpScreenState extends State<VerifikasiOtpScreen> {
   final Color _primaryColor = const Color(0xFF09095E);
   final Color _bgColor = const Color(0xFFFBFBFF);
 
-  // 6 controller untuk 6 digit OTP
+  // 6 controller untuk 6 digit otp
   final List<TextEditingController> _otpControllers =
       List.generate(6, (_) => TextEditingController());
   final List<FocusNode> _focusNodes = List.generate(6, (_) => FocusNode());
@@ -65,7 +65,7 @@ class _VerifikasiOtpScreenState extends State<VerifikasiOtpScreen> {
     });
 
     try {
-      // Navigasi ke layar ubah kata sandi dengan membawa email & kode
+      // navigasi ke layar ubah kata sandi dengan membawa email & kode
       if (!mounted) return;
       Navigator.pushReplacementNamed(
         context,
@@ -107,7 +107,7 @@ class _VerifikasiOtpScreenState extends State<VerifikasiOtpScreen> {
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         ),
       );
-      // Reset field
+      // reset field
       for (final c in _otpControllers) {
         c.clear();
       }
@@ -157,7 +157,7 @@ class _VerifikasiOtpScreenState extends State<VerifikasiOtpScreen> {
           } else if (value.isEmpty && index > 0) {
             _focusNodes[index - 1].requestFocus();
           }
-          // Auto-verify saat digit ke-6 diisi
+          // auto-verify saat digit ke-6 diisi
           if (index == 5 && value.isNotEmpty) {
             _verifyOtp();
           }
@@ -177,7 +177,7 @@ class _VerifikasiOtpScreenState extends State<VerifikasiOtpScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Top Bar
+              // top bar
               GestureDetector(
                 onTap: () => Navigator.pop(context),
                 child: Container(
@@ -196,7 +196,7 @@ class _VerifikasiOtpScreenState extends State<VerifikasiOtpScreen> {
               ),
               const SizedBox(height: 20),
 
-              // Icon & Title
+              // icon & title
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
@@ -243,13 +243,13 @@ class _VerifikasiOtpScreenState extends State<VerifikasiOtpScreen> {
               ),
               const SizedBox(height: 32),
 
-              // OTP Input Boxes
+              // otp input boxes
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: List.generate(6, _buildOtpBox),
               ),
 
-              // Error message
+              // error message
               if (_errorMessage != null) ...[
                 const SizedBox(height: 12),
                 Row(
@@ -275,7 +275,7 @@ class _VerifikasiOtpScreenState extends State<VerifikasiOtpScreen> {
 
               const SizedBox(height: 24),
 
-              // Info card
+              // info card
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(14),
@@ -321,7 +321,7 @@ class _VerifikasiOtpScreenState extends State<VerifikasiOtpScreen> {
               ),
               const SizedBox(height: 24),
 
-              // Verify Button
+              // verify button
               SizedBox(
                 width: double.infinity,
                 height: 48,
@@ -366,7 +366,7 @@ class _VerifikasiOtpScreenState extends State<VerifikasiOtpScreen> {
               ),
               const SizedBox(height: 16),
 
-              // Kirim Ulang
+              // kirim ulang
               Center(
                 child: GestureDetector(
                   onTap: _isResending ? null : _resendOtp,

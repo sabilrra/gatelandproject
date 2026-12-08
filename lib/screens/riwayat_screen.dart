@@ -563,7 +563,7 @@ class _RiwayatScreenState extends State<RiwayatScreen> {
           } else if (index == 1) {
             Navigator.pushNamed(context, '/tagihan');
           } else if (index == 2) {
-            // Already on riwayat
+            // already on riwayat
           }
         },
         backgroundColor: Colors.white,

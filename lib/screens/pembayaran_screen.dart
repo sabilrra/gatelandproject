@@ -1387,7 +1387,7 @@ class _PembayaranScreenState extends State<PembayaranScreen> {
                 ),
               );
 
-              // Konfirmasi / simulasi penyelesaian pembayaran ke backend
+              // konfirmasi / simulasi penyelesaian pembayaran ke backend
               String? trxId = _transactionId;
               try {
                 if (trxId == null) {

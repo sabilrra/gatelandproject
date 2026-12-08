@@ -1,3 +1,4 @@
+// pintu masuk app flutter, buat set tema sm rute pindah halaman
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'screens/login_screen.dart';

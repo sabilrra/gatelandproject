@@ -335,7 +335,7 @@ class _LupaKataSandiScreenState extends State<LupaKataSandiScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // 1. Top Bar (Back button only)
+              // 1. top bar (back button only)
               GestureDetector(
                 onTap: () => Navigator.pop(context),
                 child: Container(
@@ -354,7 +354,7 @@ class _LupaKataSandiScreenState extends State<LupaKataSandiScreen> {
               ),
               const SizedBox(height: 20),
 
-              // 2. Title & Description
+              // 2. title & description
               const Text(
                 'Lupa Kata Sandi?',
                 style: TextStyle(
@@ -375,7 +375,7 @@ class _LupaKataSandiScreenState extends State<LupaKataSandiScreen> {
               ),
               const SizedBox(height: 22),
 
-              // 3. Input Kontak Terdaftar
+              // 3. input kontak terdaftar
               Text(
                 isWhatsapp
                     ? 'Nomor WhatsApp / Email Terdaftar'
@@ -470,7 +470,7 @@ class _LupaKataSandiScreenState extends State<LupaKataSandiScreen> {
 
               const SizedBox(height: 22),
 
-              // 4. Section: Pilih Metode Pengiriman OTP
+              // 4. section: pilih metode pengiriman otp
               const Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -494,7 +494,7 @@ class _LupaKataSandiScreenState extends State<LupaKataSandiScreen> {
               ),
               const SizedBox(height: 12),
 
-              // Method 1: WhatsApp (Fonnte)
+              // method 1: whatsapp (fonnte)
               _buildMethodCard(
                 methodKey: 'whatsapp',
                 icon: Icons.chat_bubble_outline,
@@ -507,7 +507,7 @@ class _LupaKataSandiScreenState extends State<LupaKataSandiScreen> {
               ),
               const SizedBox(height: 12),
 
-              // Method 2: Email Terdaftar
+              // method 2: email terdaftar
               _buildMethodCard(
                 methodKey: 'email',
                 icon: Icons.mail_outline,
@@ -517,7 +517,7 @@ class _LupaKataSandiScreenState extends State<LupaKataSandiScreen> {
               ),
               const SizedBox(height: 24),
 
-              // 6. Action Button: Kirim Kode Verifikasi
+              // 6. action button: kirim kode verifikasi
               SizedBox(
                 width: double.infinity,
                 height: 48,
@@ -562,7 +562,7 @@ class _LupaKataSandiScreenState extends State<LupaKataSandiScreen> {
               ),
               const SizedBox(height: 16),
 
-              // Kembali ke Halaman Sebelumnya Link
+              // kembali ke halaman sebelumnya link
               Center(
                 child: GestureDetector(
                   onTap: () => Navigator.pop(context),

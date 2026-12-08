@@ -1,6 +1,6 @@
-// Model dan penyimpanan data dummy untuk autentikasi GateLand.
+// model dan penyimpanan data dummy untuk autentikasi gateland.
 //
-// Menyimpan daftar pengguna terdaftar dan menyediakan
+// menyimpan daftar pengguna terdaftar dan menyediakan
 // fungsi login serta registrasi sederhana.
 
 class UserData {
@@ -60,15 +60,15 @@ class UserProfile {
 }
 
 class DummyDataStore {
-  // Singleton pattern agar data tetap konsisten di seluruh aplikasi
+  // singleton pattern agar data tetap konsisten di seluruh aplikasi
   static final DummyDataStore _instance = DummyDataStore._internal();
   factory DummyDataStore() => _instance;
   DummyDataStore._internal();
 
-  // Profile data
+  // profile data
   final UserProfile profile = UserProfile();
 
-  // Daftar user dummy yang sudah terdaftar
+  // daftar user dummy yang sudah terdaftar
   final List<UserData> _users = [
     UserData(
       nama: 'Budi Santoso',
@@ -102,8 +102,8 @@ class DummyDataStore {
 
   List<UserData> get users => List.unmodifiable(_users);
 
-  /// Login: cek email dan password di daftar user.
-  /// Mengembalikan [UserData] jika cocok, null jika tidak.
+  /// login: cek email dan password di daftar user.
+  /// mengembalikan [userdata] jika cocok, null jika tidak.
   UserData? login(String email, String password) {
     try {
       return _users.firstWhere(
@@ -114,8 +114,8 @@ class DummyDataStore {
     }
   }
 
-  /// Register: tambahkan user baru ke daftar.
-  /// Mengembalikan `true` jika berhasil, `false` jika email sudah terdaftar.
+  /// register: tambahkan user baru ke daftar.
+  /// mengembalikan `true` jika berhasil, `false` jika email sudah terdaftar.
   bool register(UserData newUser) {
     final emailExists = _users.any(
       (u) => u.email.toLowerCase() == newUser.email.toLowerCase(),
@@ -126,10 +126,10 @@ class DummyDataStore {
     return true;
   }
 
-  // Menyimpan user yang sedang login (session sederhana)
+  // menyimpan user yang sedang login (session sederhana)
   UserData? currentUser;
 
-  /// Sinkronkan session lokal dengan data user asli dari backend
+  /// sinkronkan session lokal dengan data user asli dari backend
   void syncFromBackendUser(Map<String, dynamic> userData, {String? password}) {
     final String name = (userData['name'] ?? 'Warga GateLand').toString();
     final String email = (userData['email'] ?? '').toString();

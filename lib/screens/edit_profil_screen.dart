@@ -337,7 +337,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // 1. Top Bar
+              // 1. top bar
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -374,7 +374,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
               ),
               const SizedBox(height: 20),
 
-              // 2. Avatar Photo & Actions
+              // 2. avatar photo & actions
               Center(
                 child: Column(
                   children: [
@@ -504,7 +504,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
               ),
               const SizedBox(height: 24),
 
-              // 3. Card: Informasi Pribadi & Kependudukan
+              // 3. card: informasi pribadi & kependudukan
               _buildSectionCard(
                 icon: Icons.person_outline,
                 title: 'Informasi Pribadi & Kependudukan',
@@ -652,7 +652,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
               ),
               const SizedBox(height: 20),
 
-              // 4. Card: Data Hunian & Kepemilikan (SEMUA BISA DIEDIT)
+              // 4. card: data hunian & kepemilikan (semua bisa diedit)
               _buildSectionCard(
                 icon: Icons.apartment,
                 title: 'Data Hunian & Kepemilikan',
@@ -736,7 +736,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
               ),
               const SizedBox(height: 20),
 
-              // 5. Card: Kontak Darurat (Emergency)
+              // 5. card: kontak darurat (emergency)
               _buildSectionCard(
                 icon: Icons.emergency,
                 iconColor: const Color(0xFFE53935),
@@ -762,7 +762,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
               ),
               const SizedBox(height: 20),
 
-              // 6. Card: Keamanan & Preferensi (tanpa toggle Pengingat Iuran via WA)
+              // 6. card: keamanan & preferensi (tanpa toggle pengingat iuran via wa)
               _buildSectionCard(
                 title: 'Keamanan & Preferensi',
                 children: [
@@ -813,7 +813,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
               ),
               const SizedBox(height: 24),
 
-              // 7. Simpan Perubahan Button
+              // 7. simpan perubahan button
               SizedBox(
                 width: double.infinity,
                 height: 48,

@@ -452,7 +452,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         bottom: false,
         child: Column(
           children: [
-            // Header Section
+            // header section
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 12.0),
               child: Column(
@@ -493,7 +493,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             ),
             const SizedBox(height: 8),
 
-            // Main White Container wrapping the form
+            // main white container wrapping the form
             Expanded(
               child: Container(
                 width: double.infinity,
@@ -509,7 +509,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Cluster GateLand Card
+                      // cluster gateland card
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                         decoration: BoxDecoration(
@@ -544,7 +544,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                       const SizedBox(height: 24),
 
-                      // Nama Lengkap
+                      // nama lengkap
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -569,7 +569,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                       const SizedBox(height: 16),
 
-                      // Email
+                      // email
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -595,7 +595,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                       const SizedBox(height: 16),
 
-                      // WhatsApp
+                      // whatsapp
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -665,7 +665,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         _buildFieldErrorText(_fieldErrors['whatsapp']!),
                       const SizedBox(height: 16),
 
-                      // Alamat
+                      // alamat
                       Text(
                         'Alamat / Blok & No Unit Rumah',
                         style: TextStyle(
@@ -691,7 +691,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                       const SizedBox(height: 16),
 
-                      // Password
+                      // password
                       Text(
                         'Kata Sandi',
                         style: TextStyle(
@@ -759,7 +759,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       _buildPasswordRequirementsBox(),
                       const SizedBox(height: 24),
 
-                      // Term and Conditions
+                      // term and conditions
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -884,7 +884,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       if (_hasError('terms'))
                         _buildFieldErrorText(_fieldErrors['terms']!),
 
-                      // Error Banner (shows exact failing field(s) & reason)
+                      // error banner (shows exact failing field(s) & reason)
                       if (_errorTitle != null) ...[
                         const SizedBox(height: 16),
                         Container(
@@ -942,7 +942,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                       const SizedBox(height: 24),
 
-                      // Register Button
+                      // register button
                       ElevatedButton(
                         onPressed: _isLoading ? null : _register,
                         style: ElevatedButton.styleFrom(
@@ -976,7 +976,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                       const SizedBox(height: 20),
 
-                      // Sudah Punya Akun Link
+                      // sudah punya akun link
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
