@@ -1,8 +1,8 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../data/dummy_data.dart';
-import '../services/api_service.dart';
+import '../../../data/dummy_data.dart';
+import '../viewmodels/tagihan_viewmodel.dart';
 
 class KonfirmasiPembayaranScreen extends StatefulWidget {
   const KonfirmasiPembayaranScreen({super.key});
@@ -18,6 +18,7 @@ class _KonfirmasiPembayaranScreenState extends State<KonfirmasiPembayaranScreen>
   static const Color _redText = Color(0xFFC0392B);
   static const Color _greyText = Color(0xFF6B7280);
 
+  final TagihanViewModel _viewModel = TagihanViewModel();
   int _currentIndex = 1;
   int? _billId;
   int _amount = 0;
@@ -71,11 +72,7 @@ class _KonfirmasiPembayaranScreenState extends State<KonfirmasiPembayaranScreen>
 
   Future<void> _loadActiveBill() async {
     try {
-      final me = await ApiService().getMe();
-      if (me != null) {
-        DummyDataStore().syncFromBackendUser(me);
-      }
-      final bill = await ApiService().getMyBill();
+      final bill = await _viewModel.loadActiveBill();
       if (bill != null && mounted) {
         final String status = (bill['status'] ?? 'NONE').toString();
         final int amt = bill['amount'] is int
@@ -602,7 +599,7 @@ class _KonfirmasiPembayaranScreenState extends State<KonfirmasiPembayaranScreen>
 
           final senderName = DummyDataStore().activeUser.nama;
           try {
-            final res = await ApiService().submitManualTransfer(
+            final res = await _viewModel.submitManualTransfer(
               billId: _billId,
               amount: _amount,
               residentName: senderName,

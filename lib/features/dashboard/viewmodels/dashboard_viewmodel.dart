@@ -24,6 +24,13 @@ class DashboardViewModel extends ChangeNotifier {
   UserData get currentUser => _dataStore.activeUser;
   UserProfile get profile => _dataStore.profile;
 
+  void syncInitialUser() {
+    final apiUser = _repository.cachedCurrentUser;
+    if (_dataStore.currentUser == null && apiUser != null) {
+      _dataStore.syncFromBackendUser(apiUser);
+    }
+  }
+
   Future<void> loadDashboardData() async {
     _isLoading = true;
     notifyListeners();

@@ -1,21 +1,21 @@
 // pintu masuk app flutter, buat set tema sm rute pindah halaman
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'screens/login_screen.dart';
-import 'screens/register_screen.dart';
-import 'screens/dashboard_screen.dart';
-import 'screens/chatbot_screen.dart';
-import 'screens/tagihan_screen.dart';
-import 'screens/pembayaran_screen.dart';
-import 'screens/konfirmasi_pembayaran_screen.dart';
-import 'screens/kwitansi_screen.dart';
-import 'screens/riwayat_screen.dart';
-import 'screens/notifikasi_screen.dart';
-import 'screens/profile_screen.dart';
-import 'screens/edit_profil_screen.dart';
-import 'screens/ubah_kata_sandi_screen.dart';
-import 'screens/lupa_kata_sandi_screen.dart';
-import 'screens/verifikasi_otp_screen.dart';
+import 'features/auth/views/login_screen.dart';
+import 'features/auth/views/register_screen.dart';
+import 'features/dashboard/views/dashboard_screen.dart';
+import 'features/chatbot/views/chatbot_screen.dart';
+import 'features/billing/views/tagihan_screen.dart';
+import 'features/billing/views/pembayaran_screen.dart';
+import 'features/billing/views/konfirmasi_pembayaran_screen.dart';
+import 'features/billing/views/kwitansi_screen.dart';
+import 'features/billing/views/riwayat_screen.dart';
+import 'features/notification/views/notifikasi_screen.dart';
+import 'features/profile/views/profile_screen.dart';
+import 'features/profile/views/edit_profil_screen.dart';
+import 'features/auth/views/ubah_kata_sandi_screen.dart';
+import 'features/auth/views/lupa_kata_sandi_screen.dart';
+import 'features/auth/views/verifikasi_otp_screen.dart';
 import 'services/api_service.dart';
 
 void main() async {

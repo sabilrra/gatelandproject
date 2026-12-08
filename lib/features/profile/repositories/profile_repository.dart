@@ -12,6 +12,13 @@ class ProfileRepository {
   })  : _apiService = apiService ?? ApiService(),
         _dataStore = dataStore ?? DummyDataStore();
 
+  bool get isLoggedIn => _apiService.isLoggedIn;
+
+  Future<void> logout() async {
+    await _apiService.logout();
+    _dataStore.currentUser = null;
+  }
+
   Future<Map<String, dynamic>?> getProfile() async {
     try {
       final res = await _apiService.getMe();

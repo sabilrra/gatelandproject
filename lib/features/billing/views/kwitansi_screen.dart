@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../data/dummy_data.dart';
+import '../../../data/dummy_data.dart';
 
 class KwitansiScreen extends StatefulWidget {
   const KwitansiScreen({super.key});

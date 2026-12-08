@@ -22,6 +22,10 @@ class ChatbotViewModel extends ChangeNotifier {
   bool get isTyping => _isTyping;
   String get sessionTimeLabel => _sessionTimeLabel;
 
+  Future<String> askGita(String message, {List<Map<String, String>> history = const []}) {
+    return _repository.sendMessage(message: message, history: history);
+  }
+
   void initChat() {
     if (_messages.isNotEmpty) return;
     final user = _dataStore.currentUser;

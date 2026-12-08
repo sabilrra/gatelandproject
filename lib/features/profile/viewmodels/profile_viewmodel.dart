@@ -19,10 +19,24 @@ class ProfileViewModel extends ChangeNotifier {
   Map<String, String> _fieldErrors = {};
 
   bool get isLoading => _isLoading;
+  bool get isLoggedIn => _repository.isLoggedIn;
   String? get errorMessage => _errorMessage;
   Map<String, String> get fieldErrors => _fieldErrors;
   UserProfile get profile => _dataStore.profile;
   UserData get activeUser => _dataStore.activeUser;
+
+  Future<void> logout() async {
+    await _repository.logout();
+    notifyListeners();
+  }
+
+  Future<Map<String, dynamic>?> refreshAndGetProfile() {
+    return _repository.getProfile();
+  }
+
+  Future<Map<String, dynamic>> updateProfileRaw(Map<String, dynamic> fields) {
+    return _repository.updateProfile(fields);
+  }
 
   Future<void> loadProfile() async {
     _isLoading = true;

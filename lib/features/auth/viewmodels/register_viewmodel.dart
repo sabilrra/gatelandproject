@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../repositories/auth_repository.dart';
 import '../../../services/api_service.dart';
+export '../../../services/api_service.dart' show ApiException;
 
 class RegisterViewModel extends ChangeNotifier {
   final AuthRepository _repository;
@@ -34,6 +35,22 @@ class RegisterViewModel extends ChangeNotifier {
     _errorMessage = null;
     _fieldErrors = {};
     notifyListeners();
+  }
+
+  Future<Map<String, dynamic>> registerRaw({
+    required String name,
+    required String email,
+    required String password,
+    String? address,
+    String? whatsapp,
+  }) {
+    return _repository.register(
+      name: name,
+      email: email,
+      password: password,
+      address: address,
+      whatsapp: whatsapp,
+    );
   }
 
   Future<bool> register({

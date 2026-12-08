@@ -8,6 +8,8 @@ class DashboardRepository {
   DashboardRepository({ApiService? apiService})
       : _apiService = apiService ?? ApiService();
 
+  Map<String, dynamic>? get cachedCurrentUser => _apiService.currentUser;
+
   Future<List<AnnouncementModel>> getAnnouncements() async {
     try {
       final list = await _apiService.getAnnouncements();

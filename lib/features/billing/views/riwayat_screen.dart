@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../data/dummy_data.dart';
-import '../services/api_service.dart';
+import '../../../data/dummy_data.dart';
+import '../viewmodels/tagihan_viewmodel.dart';
 
 class RiwayatScreen extends StatefulWidget {
   const RiwayatScreen({super.key});
@@ -22,6 +22,7 @@ class _RiwayatScreenState extends State<RiwayatScreen> {
   static const Color _badgeText = Color(0xFF475569);
   static const Color _pinkBg = Color(0xFFFFF2F2);
 
+  final TagihanViewModel _viewModel = TagihanViewModel();
   bool _isSearching = false;
   bool _isLoading = true;
   final TextEditingController _searchController = TextEditingController();
@@ -30,10 +31,7 @@ class _RiwayatScreenState extends State<RiwayatScreen> {
   @override
   void initState() {
     super.initState();
-    final apiUser = ApiService().currentUser;
-    if (DummyDataStore().currentUser == null && apiUser != null) {
-      DummyDataStore().syncFromBackendUser(apiUser);
-    }
+    _viewModel.syncInitialUser();
     _loadHistory();
   }
 
@@ -46,11 +44,7 @@ class _RiwayatScreenState extends State<RiwayatScreen> {
   Future<void> _loadHistory() async {
     if (mounted) setState(() => _isLoading = true);
     try {
-      final me = await ApiService().getMe();
-      if (me != null) {
-        DummyDataStore().syncFromBackendUser(me);
-      }
-      final list = await ApiService().getMyPaymentHistory();
+      final list = await _viewModel.loadPaymentHistory();
       if (mounted) {
         setState(() {
           _dbRiwayat = list.map((item) {

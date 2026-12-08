@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import '../data/dummy_data.dart';
-import '../services/api_service.dart';
-import '../widgets/profile_avatar.dart';
+import '../../../data/dummy_data.dart';
+import '../viewmodels/profile_viewmodel.dart';
+import '../../../widgets/profile_avatar.dart';
 
 class EditProfilScreen extends StatefulWidget {
   const EditProfilScreen({super.key});
@@ -13,6 +13,7 @@ class EditProfilScreen extends StatefulWidget {
 }
 
 class _EditProfilScreenState extends State<EditProfilScreen> {
+  final ProfileViewModel _viewModel = ProfileViewModel();
   final Color _primaryColor = const Color(0xFF09095E);
   final Color _bgColor = const Color(0xFFFBFBFF);
   final Color _inputFillColor = const Color(0xFFF3F3FA);
@@ -241,7 +242,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
     final formattedWa = cleanPhoneDigits.isEmpty ? '' : '+62 $cleanPhoneDigits';
 
     try {
-      if (ApiService().isLoggedIn) {
+      if (_viewModel.isLoggedIn) {
         final payload = <String, dynamic>{
           'name': updatedName,
           'email': updatedEmail,
@@ -261,11 +262,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
           'photoUrl': _fotoPath,
         };
 
-        final res = await ApiService().updateProfile(payload);
-        final updatedUser = res['data'] as Map<String, dynamic>?;
-        if (updatedUser != null) {
-          store.syncFromBackendUser(updatedUser);
-        }
+        await _viewModel.updateProfileRaw(payload);
       } else {
         if (store.currentUser != null) {
           store.currentUser!.nama = updatedName;

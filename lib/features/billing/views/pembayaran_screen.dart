@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../data/dummy_data.dart';
-import '../services/api_service.dart';
+import '../../../data/dummy_data.dart';
+import '../viewmodels/tagihan_viewmodel.dart';
 
 class PembayaranScreen extends StatefulWidget {
   const PembayaranScreen({super.key});
@@ -22,6 +22,7 @@ class _PembayaranScreenState extends State<PembayaranScreen> {
   static const Color _orangeText = Color(0xFFB86E00);
   static const Color _orangeBg = Color(0xFFFFF0D9);
 
+  final TagihanViewModel _viewModel = TagihanViewModel();
   final int _currentIndex = 1;
   final ScrollController _scrollController = ScrollController();
   String? _selectedMethod; // null = Pilih metode, 'qris' = QRIS, 'transfer' = Transfer Manual
@@ -78,11 +79,7 @@ class _PembayaranScreenState extends State<PembayaranScreen> {
 
   Future<void> _loadActiveBill() async {
     try {
-      final me = await ApiService().getMe();
-      if (me != null) {
-        DummyDataStore().syncFromBackendUser(me);
-      }
-      final bill = await ApiService().getMyBill();
+      final bill = await _viewModel.loadActiveBill();
       if (bill != null && mounted) {
         final String status = (bill['status'] ?? 'NONE').toString();
         final int amt = bill['amount'] is int
@@ -132,7 +129,7 @@ class _PembayaranScreenState extends State<PembayaranScreen> {
     }
     if (method == 'qris' && _transactionId == null && _amount > 0) {
       try {
-        final res = await ApiService().createQrisTransaction(
+        final res = await _viewModel.createQrisTransaction(
           billId: _billId,
           amount: _amount,
           residentName: DummyDataStore().activeUser.nama,
@@ -1391,7 +1388,7 @@ class _PembayaranScreenState extends State<PembayaranScreen> {
               String? trxId = _transactionId;
               try {
                 if (trxId == null) {
-                  final created = await ApiService().createQrisTransaction(
+                  final created = await _viewModel.createQrisTransaction(
                     billId: _billId,
                     amount: _amount,
                     residentName: DummyDataStore().activeUser.nama,
@@ -1399,7 +1396,7 @@ class _PembayaranScreenState extends State<PembayaranScreen> {
                   );
                   trxId = created['transactionId'] as String?;
                 }
-                await ApiService().simulatePayQris(trxId);
+                await _viewModel.simulatePayQris(trxId);
                 if (mounted) {
                   Navigator.pop(context); // Tutup loading dialog
                   Navigator.pushNamed(

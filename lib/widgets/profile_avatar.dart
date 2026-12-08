@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import '../services/api_service.dart';
 
 class ProfileAvatar extends StatelessWidget {
   final String photoUrl;
@@ -63,6 +64,19 @@ class ProfileAvatar extends StatelessWidget {
       return ClipOval(
         child: Image.asset(
           clean,
+          width: radius * 2,
+          height: radius * 2,
+          fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => _buildEmptyAvatar(),
+        ),
+      );
+    }
+
+    // ambil foto dr folder uploads backend
+    if (clean.startsWith('/uploads/')) {
+      return ClipOval(
+        child: Image.network(
+          '${ApiService.baseUrl}$clean',
           width: radius * 2,
           height: radius * 2,
           fit: BoxFit.cover,

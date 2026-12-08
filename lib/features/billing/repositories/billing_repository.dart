@@ -1,11 +1,26 @@
 // ngambil tagihan, bikin qris, sm kirim bukti transfer ke api
 import '../../../services/api_service.dart';
+import '../../../data/dummy_data.dart';
 
 class BillingRepository {
   final ApiService _apiService;
+  final DummyDataStore _dataStore;
 
-  BillingRepository({ApiService? apiService})
-      : _apiService = apiService ?? ApiService();
+  BillingRepository({
+    ApiService? apiService,
+    DummyDataStore? dataStore,
+  })  : _apiService = apiService ?? ApiService(),
+        _dataStore = dataStore ?? DummyDataStore();
+
+  Map<String, dynamic>? get cachedCurrentUser => _apiService.currentUser;
+
+  Future<Map<String, dynamic>?> syncProfile() async {
+    final me = await _apiService.getMe();
+    if (me != null) {
+      _dataStore.syncFromBackendUser(me);
+    }
+    return me;
+  }
 
   Future<Map<String, dynamic>?> getMyBill() async {
     return await _apiService.getMyBill();
@@ -16,7 +31,7 @@ class BillingRepository {
   }
 
   Future<Map<String, dynamic>> createQrisTransaction({
-    required int billId,
+    int? billId,
     int? amount,
     String? residentName,
     String? unit,
